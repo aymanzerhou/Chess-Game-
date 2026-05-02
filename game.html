@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Game - Play</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <a href="index.html" class="back-btn">← Menu</a>
+            <h1 class="game-title">♔ Chess Master ♚</h1>
+            <div class="game-mode" id="modeDisplay">vs Robot</div>
+        </header>
+        
+        <main class="game-main">
+            <!-- Left Panel - White Player -->
+            <aside class="player-panel white-panel">
+                <div class="player-card">
+                    <div class="player-avatar white-avatar">♔</div>
+                    <div class="player-name">White</div>
+                    <div class="player-type" id="whiteType">Human</div>
+                </div>
+                <div class="timer-box" id="whiteTimer">10:00</div>
+                <div class="captured-pieces" id="whiteCaptures"></div>
+            </aside>
+            
+            <!-- Center - Chess Board -->
+            <div class="board-section">
+                <div class="board-container">
+                    <div class="coordinates files">
+                        <span>a</span><span>b</span><span>c</span><span>d</span>
+                        <span>e</span><span>f</span><span>g</span><span>h</span>
+                    </div>
+                    <div class="board-wrapper">
+                        <div class="coordinates ranks">
+                            <span>8</span><span>7</span><span>6</span><span>5</span>
+                            <span>4</span><span>3</span><span>2</span><span>1</span>
+                        </div>
+                        <div class="chess-board" id="chessBoard"></div>
+                        <div class="coordinates ranks right">
+                            <span>8</span><span>7</span><span>6</span><span>5</span>
+                            <span>4</span><span>3</span><span>2</span><span>1</span>
+                        </div>
+                    </div>
+                    <div class="coordinates files bottom">
+                        <span>a</span><span>b</span><span>c</span><span>d</span>
+                        <span>e</span><span>f</span><span>g</span><span>h</span>
+                    </div>
+                </div>
+                
+                <div class="turn-indicator" id="turnIndicator">White's Turn</div>
+            </div>
+            
+            <!-- Right Panel - Black Player -->
+            <aside class="player-panel black-panel">
+                <div class="player-card">
+                    <div class="player-avatar black-avatar">♚</div>
+                    <div class="player-name">Black</div>
+                    <div class="player-type" id="blackType">Robot</div>
+                </div>
+                <div class="timer-box" id="blackTimer">10:00</div>
+                <div class="captured-pieces" id="blackCaptures"></div>
+            </aside>
+        </main>
+        
+        <!-- Bottom Controls -->
+        <section class="game-controls">
+            <div class="move-history" id="moveHistory">
+                <h3>Move History</h3>
+                <div class="moves-list" id="movesList"></div>
+            </div>
+            
+            <div class="control-buttons">
+                <button class="ctrl-btn new-game-btn" onclick="newGame()">🔄 New Game</button>
+                <button class="ctrl-btn undo-btn" onclick="undoMove()">↩️ Undo</button>
+                <button class="ctrl-btn draw-btn" onclick="offerDraw()">🤝 Draw</button>
+                <button class="ctrl-btn resign-btn" onclick="resign()">🏳️ Resign</button>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Game Over Modal -->
+    <div class="modal" id="gameOverModal">
+        <div class="modal-content">
+            <h2 id="gameOverTitle">Game Over</h2>
+            <p id="gameOverMessage">White wins!</p>
+            <div class="modal-buttons">
+                <a href="index.html" class="modal-btn menu-btn">🏠 Main Menu</a>
+                <button class="modal-btn play-again-btn" onclick="newGame(); closeModal();">🔄 Play Again</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pawn Promotion Modal -->
+    <div class="modal" id="promotionModal">
+        <div class="modal-content promotion-content">
+            <h2>Choose Promotion</h2>
+            <div class="promotion-pieces" id="promotionPieces">
+                <button class="promo-btn" onclick="selectPromotion('q')">♕</button>
+                <button class="promo-btn" onclick="selectPromotion('r')">♖</button>
+                <button class="promo-btn" onclick="selectPromotion('b')">♗</button>
+                <button class="promo-btn" onclick="selectPromotion('n')">♘</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="chess.js"></script>
+</body>
+</html>
